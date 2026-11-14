@@ -83,7 +83,7 @@ or terminally failed.
 | --- | --- | --- | --- |
 | Explorer | `gpt-6-astra` | `low` | Read-only code mapping, logs, documentation, test triage |
 | Implementer | `gpt-6-astra` | `medium` | One bounded write slice from an approved contract |
-| Reviewer | Parent Sol or `gpt-6-sol` | `medium` | Consequential review, ambiguity, failed-worker adjudication |
+| Reviewer | Parent Sol or `gpt-6.1-sol` | `medium` | Consequential review, ambiguity, failed-worker adjudication |
 
 Choose context fidelity independently from the worker role. Prefer `fork_turns = "none"` with a
 self-contained packet, or a small positive recent-turn count, to avoid copying irrelevant context.

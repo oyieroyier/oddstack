@@ -37,7 +37,7 @@ dodge a repository cap. Explicit runner flags always outrank the file.
   "claude": { "model": "claude-opus-5-5", "effort": "high" },
   "codex":  { "model": "gpt-6-astra", "effort": "medium" },
   "skills": {
-    "codex-review": { "model": "gpt-6-sol", "effort": "medium" }
+    "codex-review": { "model": "gpt-6.1-sol", "effort": "medium" }
   }
 }
 ```

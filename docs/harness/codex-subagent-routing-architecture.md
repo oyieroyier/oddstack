@@ -144,7 +144,7 @@ The safe unnamed-child default is Terra, but named role profiles take precedence
 [agents]
 enabled = true
 max_concurrent_threads_per_session = 3
-default_subagent_model = "gpt-5.6-terra"
+default_subagent_model = "gpt-6.1-terra"
 default_subagent_reasoning_effort = "medium"
 ```
 
@@ -157,7 +157,7 @@ Example implementer adapter:
 ```toml
 name = "terra_implementer"
 description = "Implement one bounded slice from an approved plan and return acceptance evidence."
-model = "gpt-5.6-terra"
+model = "gpt-6.1-terra"
 model_reasoning_effort = "medium"
 developer_instructions = """
 Work only inside the assigned paths and acceptance criteria.
