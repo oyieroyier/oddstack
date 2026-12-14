@@ -427,10 +427,10 @@ test_merge_with_fixes_intake_profiles() {
   local lmm_profile="$module_root/profiles/lmm.example.conf"
 
   if grep -q "^AI_REVIEW_MERGE_WITH_FIXES_COMMAND=''$" "$generic_profile" &&
-    grep -q "^AI_REVIEW_MERGE_WITH_FIXES_COMMAND='node plans/evidence/generate-merge-with-fixes-catalog.mjs'$" "$lmm_profile"; then
-    pass "durable merge-with-fixes intake is opt-in with an LMM example"
+    grep -q "^AI_REVIEW_MERGE_WITH_FIXES_COMMAND=''$" "$lmm_profile"; then
+    pass "durable merge-with-fixes intake is off in every shipped profile"
   else
-    fail "durable merge-with-fixes intake is opt-in with an LMM example"
+    fail "durable merge-with-fixes intake is off in every shipped profile"
   fi
 }
 

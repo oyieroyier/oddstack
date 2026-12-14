@@ -186,8 +186,14 @@ and exact cache reuse do not invoke it. The updater and its descendants run in a
 group; its output is captured for diagnostics (truncated past 4 KiB) but output volume never fails
 it, and failure is recorded as the terminal outcome while retaining the reviewer decision as
 context. Because the profile is trusted executable policy, changing the command invalidates
-cached decisions. The generic profile leaves it empty; a consumer must own the destination,
+cached decisions. Every shipped profile leaves it empty; a consumer must own the destination,
 reconciliation rules, secret handling, and generated-file commit flow.
+
+Intake grows with every non-blocking review, and nothing in the gate shrinks it. Name who triages
+it and how often before you turn it on. LMM ran it from August to December 2026: the pile reached
+6,382 findings, triage stopped after two months, and the rebuild left the working tree dirty after
+every push, so LMM turned it off. Without intake, read each run's findings in
+`ai-reviews/latest.md` and fix what matters in the same change.
 
 ### Upgrading to 2.2.0
 
