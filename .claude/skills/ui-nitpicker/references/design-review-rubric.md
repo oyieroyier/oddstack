@@ -50,6 +50,7 @@ BLOCK | POLISH | SHIP
 
 - Visual rhythm breaks: inconsistent spacing scale, mixed radii, off-scale font sizes, misaligned optical edges.
 - Journey gaps: a predictable next action with no path (see `intuition-and-flow.md`).
+- Three or more actions in one card, section, hero, dialog or empty state. Two at most: one primary and one secondary. The third moves to the screen that comes next ("Add to calendar" belongs on the ticket, not the invitation), or is dropped. Links inside sentences, contact details shown as facts, navigation and staff-tool keypads or menus don't count.
 - Verbose or redundant copy on a primary surface.
 - Native/default controls where the project's component kit has a superior primitive (native date input vs. shadcn date range picker; browser `confirm()` vs. alert dialog; `<select>` vs. combobox for long lists).
 - Missing hover/focus/active affordances on interactive elements.
