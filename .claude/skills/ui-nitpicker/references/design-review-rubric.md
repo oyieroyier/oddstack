@@ -83,6 +83,31 @@ Work top-down, then squint:
 7. **Motion** — transitions confirm causality (thing you clicked becomes the thing you see); durations 150–300ms for UI, easing out for entrances; `prefers-reduced-motion` respected.
 8. **The squint test** — blur your eyes: does the layout still communicate structure? If everything is the same gray soup, hierarchy failed.
 
+## Code checks
+
+Run both when the diff touches markup, styles or copy, on the touched files only. The project's spec wins: a pattern it uses on purpose is not a finding.
+
+**Habit scan.** These are the defaults generated pages fall back on. A hit is a place to look, not a finding, and no hits doesn't mean clean. Judge each one:
+
+```bash
+grep -nE 'gradient|bg-(linear|radial|conic)|bg-clip-text|blur-[23]xl|border-[ls]-\[?[2-9]|border-?([lL]eft|[iI]nline-?[sS]tart)[-a-zA-Z]*: *[^;]*([2-9]|[1-9][0-9]|[.][0-9]+)(px|r?em)|border(Left|InlineStart)Width: *[2-9]|uppercase|<hr|infinite|repeat: *Infinity|animate-(pulse|bounce|ping)|transition-all|transition(-property)?: *.?all|outline-(none|hidden|0)|outline(Style|-style)?: *.?(none|0([^.0-9]|$))|·|•|✨|🚀|🔥|[>"'\''] *0[1-9][.]? *[<"'\'']' path/to/touched-file.tsx
+```
+
+- D0: an outline removed with no `:focus-visible` replacement on a core flow.
+- D1: gradient text or glow blobs; a small uppercase label above every heading; adjectives in pills; a thick coloured side border; `01 02 03` on things that aren't a sequence; emoji as icons; three identical icon cards.
+- Also look for: endless animation, movement that ignores `prefers-reduced-motion`, images with no width and height or aspect ratio.
+- Copy: "unlock", "empower", "seamless", "elevate", "supercharge", "whether you're X or Y", three-part slogans, self-praise. Rewrite it to say what the thing does.
+
+**Contrast, calculated.** Never judge it by eye. For each text and background pair, in each theme, flatten transparency onto the real background and compute the ratio (hex only; convert other formats first):
+
+```bash
+node -e 'const L=h=>{h=h.replace("#","");if(h.length===3)h=[...h].map(x=>x+x).join("");if(!/^[0-9a-f]{6}$/i.test(h))throw Error("need #rgb or #rrggbb: "+h);const c=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};if(process.argv.length!==3)throw Error("need two colours");const[a,b]=process.argv.slice(1).map(L).sort((x,y)=>y-x);console.log((Math.floor((a+.05)/(b+.05)*100)/100).toFixed(2))' '#4A4452' '#FFFFFF'
+```
+
+WCAG 2.2 AA: 4.5:1 for text, 3:1 for large text (24px, or 18.66px bold), control edges and focus rings. Over a photo, measure the part directly behind the words.
+
+The habit list is adapted from "Unvibe" by Koladele Olaitan (@publikphigor).
+
 ## Screenshot review protocol
 
 When given a screenshot rather than code:

@@ -33,7 +33,8 @@ These are non-negotiable defaults, applied to reviews and to your own implementa
 ### Mode A — Nitpick review (screenshots, live UI, or frontend code)
 
 1. **Ground yourself without overloading context.** Start with `git status --short`, `git diff --stat`, `git diff --name-only`, and targeted `rg`. Read the smallest applicable project guidance set, then targeted excerpts from the design spec, tokens, theme, and primitives used by the touched surface. Do not load an entire component library. Identify the stack from the relevant code.
-2. **Sweep in three passes.** Always read `references/design-review-rubric.md`. Open
+2. **Sweep in three passes.** Always read `references/design-review-rubric.md`. When the diff
+   touches markup, styles or copy, run its two code checks (habit scan, calculated contrast). Open
    `references/intuition-and-flow.md` only when the change alters a user journey, and
    `references/frontend-standards.md` only when the diff adds state, effects or data fetching.
    - _Stunning_: hierarchy, spacing rhythm, typography, color, depth, motion, density, dark mode, states (loading/empty/error/hover/focus).
