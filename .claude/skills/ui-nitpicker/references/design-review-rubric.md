@@ -90,7 +90,7 @@ Run both when the diff touches markup, styles or copy, on the touched files only
 **Habit scan.** These are the defaults generated pages fall back on. A hit is a place to look, not a finding, and no hits doesn't mean clean. Judge each one:
 
 ```bash
-grep -nE 'gradient|bg-(linear|radial|conic)|bg-clip-text|blur-[23]xl|border-[ls]-\[?[2-9]|border-?([lL]eft|[iI]nline-?[sS]tart)[-a-zA-Z]*: *[^;]*([2-9]|[1-9][0-9]|[.][0-9]+)(px|r?em)|border(Left|InlineStart)Width: *[2-9]|uppercase|<hr|infinite|repeat: *Infinity|animate-(pulse|bounce|ping)|transition-all|transition(-property)?: *.?all|outline-(none|hidden|0)|outline(Style|-style)?: *.?(none|0([^.0-9]|$))|·|•|✨|🚀|🔥|[>"'\''] *0[1-9][.]? *[<"'\'']' path/to/touched-file.tsx
+grep -nE 'gradient|bg-(linear|radial|conic)|bg-clip-text|blur-[23]xl|border-[ls]-\[?[2-9]|border-?([lL]eft|[iI]nline-?[sS]tart)[-a-zA-Z]*: *[^;,]*([2-9]|[1-9][0-9]|[.][0-9]+)(px|r?em)|border(Left|InlineStart)Width: *[2-9]|uppercase|<hr|infinite|repeat: *Infinity|animate-(pulse|bounce|ping)|transition-all|transition(-property)?: *.?all|outline-(none|hidden|0)|outline(Style|-style)?: *.?(none|0([^.0-9]|$))|·|•|✨|🚀|🔥|[>"'\''] *0[1-9][.]? *[<"'\'']' path/to/touched-file.tsx
 ```
 
 - D0: an outline removed with no `:focus-visible` replacement on a core flow.
