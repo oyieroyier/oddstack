@@ -81,7 +81,9 @@ Use the diff and targeted search to bound the review. Read only the guidance rel
 If `collab-config` is installed, resolve what this skill should use before launching:
 
 ```bash
-python3 .claude/skills/collab-config/scripts/resolve_config.py --skill codex-review
+resolver=.claude/skills/collab-config/scripts/resolve_config.py
+[ -f "$resolver" ] || resolver=~/$resolver
+python3 "$resolver" --skill codex-review
 ```
 
 Pass a returned `model` as `-m <model>` and a returned `effort` as

@@ -73,7 +73,9 @@ Use the diff and targeted search to bound the task before reading files. Read on
 If `collab-config` is installed, resolve what this skill should use before launching:
 
 ```bash
-python3 .claude/skills/collab-config/scripts/resolve_config.py --skill codex-implementation
+resolver=.claude/skills/collab-config/scripts/resolve_config.py
+[ -f "$resolver" ] || resolver=~/$resolver
+python3 "$resolver" --skill codex-implementation
 ```
 
 Pass a returned `model` as `-m <model>` and a returned `effort` as

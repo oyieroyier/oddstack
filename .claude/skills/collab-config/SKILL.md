@@ -16,6 +16,7 @@ Run [scripts/resolve_config.py](scripts/resolve_config.py):
 
 ```bash
 resolver=.claude/skills/collab-config/scripts/resolve_config.py
+[ -f "$resolver" ] || resolver=~/$resolver
 python3 "$resolver" --skill codex-review
 python3 "$resolver" --skill deliberate-with-peer --provider codex
 python3 "$resolver" --policy peerAudit
@@ -54,15 +55,15 @@ without an entry reports tokens only rather than guessing:
 ```json
 {
   "modelRates": {
-    "claude-opus-5-5": { "input": 4.00, "output": 20.00 }
+    "claude-opus-5-5": { "input": 4.00, "output": 20.00, "cacheRead": 0.20 }
   }
 }
 ```
 
-Cache pricing defaults to the standard multipliers (read 0.1×, 5m write
-1.25×, 1h write 2× of input) and each may be overridden per entry with
-`cacheRead`, `cacheWrite5m`, or `cacheWrite1h`. A malformed entry is dropped
-with a warning rather than half-applied.
+Cache pricing defaults to read 0.1×, 5m write 1.25× and 1h write 2× of input.
+Newer Claude models charge less for reads, so set `cacheRead` for them.
+`cacheRead`, `cacheWrite5m` and `cacheWrite1h` are USD per million tokens. A
+malformed entry is dropped with a warning rather than half-applied.
 
 ## Repository tightening
 
@@ -91,6 +92,7 @@ Measure the current session with
 
 ```bash
 governor=.claude/skills/collab-config/scripts/session_governor.py
+[ -f "$governor" ] || governor=~/$governor
 python3 "$governor" --transcript ~/.claude/projects/<slug>/<session-id>.jsonl \
   --billing plan
 ```

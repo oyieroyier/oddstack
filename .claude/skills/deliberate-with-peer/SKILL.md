@@ -39,7 +39,9 @@ adjudicates and revises it.
 Use [scripts/run-codex-peer.sh](scripts/run-codex-peer.sh):
 
 ```bash
-.claude/skills/deliberate-with-peer/scripts/run-codex-peer.sh \
+runner=.claude/skills/deliberate-with-peer/scripts/run-codex-peer.sh
+[ -f "$runner" ] || runner=~/$runner
+"$runner" \
   --repo "$PWD" \
   --prompt-file "$prompt_file" \
   --deliberation-file "plans/model-deliberations/<task-slug>.md"
@@ -49,7 +51,9 @@ The runner loads optional user preferences and prints the exact Codex session id
 CLI. For a focused rebuttal, revision, or confirmation, resume that id explicitly:
 
 ```bash
-.claude/skills/deliberate-with-peer/scripts/run-codex-peer.sh \
+runner=.claude/skills/deliberate-with-peer/scripts/run-codex-peer.sh
+[ -f "$runner" ] || runner=~/$runner
+"$runner" \
   --repo "$PWD" \
   --prompt-file "$prompt_file" \
   --deliberation-file "plans/model-deliberations/<task-slug>.md" \

@@ -67,7 +67,8 @@ Resolve the peer-audit policy in this order:
 1. explicit user instruction;
 2. `peerAudit.policy` in the repository's `.codex-claude-skills.json`, which may only strengthen
    the operator's preference (`required` > `offer` > `off`) — the `collab-config` resolver
-   (`python3 .claude/skills/collab-config/scripts/resolve_config.py --policy peerAudit`) merges
+   (`python3 .claude/skills/collab-config/scripts/resolve_config.py --policy peerAudit`,
+   or the same path under `~/` when the repository has no copy) merges
    this and refuses a weakening loudly;
 3. other repository guidance;
 4. `peerAudit.policy` in `~/.config/codex-claude-skills/preferences.json`;
