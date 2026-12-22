@@ -1,6 +1,6 @@
 ---
 name: codex-computer-use
-description: Prepare and delegate tightly scoped GUI, browser, screenshot, simulator, desktop-app, and visual QA tasks to Codex using Codex Computer Use, Browser use, Chrome, image inputs, or safe local browser automation. Use when a task requires seeing or operating a rendered interface rather than only editing files.
+description: Prepare and delegate tightly scoped GUI, browser, screenshot, simulator, desktop-app, and visual QA tasks to Codex using Codex Computer Use, Browser use, Chrome, image inputs, or safe local browser automation. Use only when the user asks for Codex and the task requires seeing or operating a rendered interface.
 ---
 
 # Codex Computer Use
@@ -131,7 +131,7 @@ After Codex reports back:
 - Review screenshots or logs if available.
 - Re-run the relevant tests or UI flow when possible.
 - Treat Codex's UI observations as evidence to inspect, not final truth.
-- For meaningful code changes, run `codex-review` adversarially before accepting.
+- For meaningful code changes, have the reviewer the repository names, or a fresh read-only Claude agent, review the diff before accepting.
 
 ## Output expected from Codex
 

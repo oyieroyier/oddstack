@@ -616,17 +616,15 @@ validates — so a cost-driven handoff and a model-to-model handoff are intercha
 The Claude → Codex skills are broadly repository-agnostic and instruct the agent to discover local
 guidance before acting.
 
-`delegate-frontend-to-claude` currently encodes the ownership model it was designed for:
+`delegate-frontend-to-claude` keeps one ownership model and takes the paths from the repository:
 
 - Codex owns backend services, APIs, SQL, migrations, and shared backend contracts.
-- Claude owns `apps/web/` implementation and frontend tests.
+- Claude owns the frontend paths recorded in the backlog and their tests.
 - Non-trivial frontend work uses `ui-nitpicker`.
-- Its handoff template references TanStack navigation, a design system, `pnpm` checks, and a page
-  visual-audit workflow.
+- Its handoff template has placeholders for the paths and for any design-system or page-audit command.
 
-Before using that skill in a repository with a different layout or stack, adapt the ownership paths,
-frontend guidance, validation commands, and visual-release rules. Do not let either model guess
-replacement conventions.
+Fill the placeholders from the repository's `AGENTS.md`. Do not let either model guess conventions
+that file does not state.
 
 ## Bundle layout
 

@@ -1,6 +1,6 @@
 # Architecture & Implementation Plan Template
 
-Mandatory before implementing any non-trivial UI feature (Mode B). The plan is where radical decisions get made and justified — cheaper to move a paradigm on paper than in code. Skip only for genuinely trivial changes (copy edit, token swap, single-prop fix).
+Use this before implementing a UI feature that spans several surfaces or adds state, data flow or a new route (Mode B, step 1). A change to one surface with no new state gets a 3-5 line plan in chat instead. The plan is where radical decisions get made and justified — cheaper to move a paradigm on paper than in code. Skip only for genuinely trivial changes (copy edit, token swap, single-prop fix).
 
 Keep the plan dense and skimmable. Every section earns its length; a plan nobody reads protects nobody.
 Store the completed plan under `docs/` or `plans/`; chat should summarize and link it rather than becoming the system of record.

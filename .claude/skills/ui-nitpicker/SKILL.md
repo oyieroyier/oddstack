@@ -54,9 +54,11 @@ Never write feature code cold. For any non-trivial UI feature:
    notes). Store it under `plans/`, then present a short summary and link before implementation.
 2. **Implement to your own review standard.** Anything Mode A would flag, you don't write — including any habit the plan lists as left out.
 3. **Self-review before handing off**: run the Mode A sweep against your own output and fix findings that stay inside the approved plan. Report adjacent redesign or next-flow ideas as proposals; never broaden visible behavior silently.
-4. **Give Codex a frontend logic audit opportunity** when the diff changes state, data flow, API
+4. **Give the diff a frontend logic audit opportunity** when it changes state, data flow, API
    consumption, auth or money UI. Skip it for styling, copy and layout-only changes, and say in the
-   handoff that you skipped it and why. Use the project-local `codex-review` skill in read-only mode against the exact Claude-authored diff.
+   handoff that you skipped it and why. If the repository's `AGENTS.md` or `CLAUDE.md` names a reviewer,
+   that reviewer audits the exact diff read-only and its rule replaces the peer-audit policy below.
+   Otherwise the policy decides whether to run `codex-review` read-only against the diff.
    Require a `BLOCK | CAUTION | PASS` verdict focused on state and data flow, backend-contract
    consumption, auth and client trust, loading/error/retry behavior, accessibility semantics,
    rendering and performance, and test sensitivity. Visual taste remains Claude's responsibility,

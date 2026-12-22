@@ -1,6 +1,6 @@
 ---
 name: codex-review
-description: Run a deliberately adversarial Codex review of code, diffs, plans, or implementations. Use before committing or opening a PR, after Claude authors non-trivial frontend code, before accepting a Codex-generated patch, or whenever the user asks for a strict review, audit, second opinion, bug hunt, or risk assessment. Defaults to read-only and must prioritize finding correctness, security, reliability, and maintainability defects over reassurance.
+description: Run a deliberately adversarial Codex review of code, diffs, plans, or implementations. Use only when the user asks for a Codex review or second opinion, or when the repository's instructions or a `required` peer-audit policy call for one. Defaults to read-only and must prioritize finding correctness, security, reliability, and maintainability defects over reassurance.
 ---
 
 # Codex Review
@@ -29,7 +29,7 @@ Treat every proposed change as guilty until proven safe.
 
 ## When to use
 
-Use this skill for:
+Once a Codex review has been asked for or is required, this skill covers:
 
 - Reviewing uncommitted changes.
 - Reviewing staged changes before commit.

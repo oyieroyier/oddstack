@@ -28,7 +28,9 @@ Required rules:
 - Create a `C-AUDIT-*` task for Codex's post-implementation frontend logic audit unless the user
   explicitly disabled peer audit; record any skip reason.
 - Update status, next owner, exact changed paths, checks, and transition log before yielding.
-- Let Claude edit `apps/web/`, its tests, and this backlog only.
+- Record the repository's frontend paths and backend paths in the backlog, taken from its `AGENTS.md`.
+  When they are separate repositories, record each one's path and commit.
+- Let Claude edit only the recorded frontend paths, their tests, and this backlog.
 - Put backend findings in the Codex return queue with evidence and acceptance criteria.
 - When Claude can call Codex, invoke `codex-implementation` for authorized backend return tasks,
   then review the result and update the backlog before resuming frontend work.
@@ -42,8 +44,8 @@ Required rules:
 
 ## Preserve ownership
 
-- Keep `apps/api/`, SQL, migrations, and backend contracts under Codex ownership.
-- Give Claude direct ownership of `apps/web/` implementation and frontend tests.
+- Keep the recorded backend paths, SQL, migrations, and backend contracts under Codex ownership.
+- Give Claude direct ownership of implementation and tests under the recorded frontend paths.
 - Require Claude to adversarially review the Codex-authored backend and contract diff before accepting the frontend contract.
 - Ask Claude to report backend findings for Codex to adjudicate. Do not authorize it to edit backend-owned paths.
 - Send confirmed frontend defects back to Claude. Do not silently take over material frontend implementation in Codex.
@@ -106,11 +108,11 @@ Require Claude to:
 - adversarially review the Codex backend/contract diff first and return an explicit verdict with evidence;
 - stop dependent frontend implementation when a backend finding invalidates the contract;
 - escalate money/security MUST-FIX findings to the operator instead of silently accepting them;
-- read `AGENTS.md`, `apps/web/DESIGN_SYSTEM.md`, and only the additional UI guidance selected by `AGENTS.md`;
+- read `AGENTS.md`, the design doc it points to, and only the additional UI guidance it selects;
 - implement only the named frontend behavior and tests;
-- use the TanStack shell, design-system primitives, and project navigation APIs;
+- use the existing page shell, design-system primitives, and project navigation APIs;
 - cover loading, empty, error, success, disabled, responsive, keyboard, and dark-mode states when applicable;
-- run targeted frontend checks plus `pnpm --filter @hob/web ds:check` and `pnpm audit:pages` after changes under `apps/web/src`;
+- run the targeted frontend checks, plus any design-system or page-audit commands `AGENTS.md` and its linked docs require for the touched paths;
 - prove that every named API field is consumed by each intended route/surface rather than merely
   typed or wrapped in an unmounted component;
 - record desktop/mobile parity, loading-skeleton parity, focused tests, web typecheck,
@@ -179,7 +181,7 @@ Before claiming the integrated work is fixed, complete, passing, or ready:
 4. Compare the evidence with the claim and report any mismatch.
 5. Only then make the claim and cite the proving check.
 
-Run the targeted backend and frontend checks together. For any change under `apps/web/src`, enforce the repository's visual-audit rule. Never approve visual-audit entries on the user's behalf.
+Run the targeted backend and frontend checks together. If the repository has a visual-audit rule, enforce it for every frontend change. Never approve visual-audit entries on the user's behalf.
 
 Do not close a `UI-*` task until the intended UI surface consumes the API fields and the backlog
 contains evidence for desktop/mobile parity, skeleton parity, focused tests, web typecheck,

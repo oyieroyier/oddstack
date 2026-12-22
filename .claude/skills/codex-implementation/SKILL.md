@@ -1,6 +1,6 @@
 ---
 name: codex-implementation
-description: Delegate repository implementation, debugging, refactoring, test-writing, and investigation work to the local Codex CLI. Use when the user asks Claude Code to have Codex implement or analyze code, when an independent coding agent should produce a patch, or when a complex change benefits from a self-contained Codex execution prompt.
+description: Delegate repository implementation, debugging, refactoring, test-writing, and investigation work to the local Codex CLI. Use only when the user asks for Codex to implement or analyze code, or when a backlog the user started hands work back to Codex.
 ---
 
 # Codex Implementation
@@ -13,7 +13,7 @@ You are still responsible for the final outcome. Codex is a collaborating implem
 
 ## When to use
 
-Use this skill when the task is primarily about changing or deeply investigating a codebase, including:
+When the user has asked for Codex, use this skill if the task is primarily about changing or deeply investigating a codebase, including:
 
 - Implementing a feature or bug fix.
 - Refactoring code while preserving behavior.
@@ -187,14 +187,14 @@ If tests cannot be run, explain why and replace them with static inspection that
 
 ### 8. Review loop
 
-For meaningful edits, run an adversarial review before finalizing. Use the project-local `codex-review` skill if it is installed. If it is not installed, fall back to direct read-only Codex review with the same adversarial review prompt pattern.
+For meaningful edits, run an adversarial review before finalizing. Use the reviewer the repository names in `AGENTS.md` or `CLAUDE.md`; when it names none, use a fresh read-only Claude agent. Use `codex-review` when the user asks for a Codex review.
 
 A good implementation loop is:
 
 1. Claude scopes and writes the implementation prompt.
 2. Codex implements in `workspace-write`.
 3. Claude inspects the patch.
-4. Codex reviews the patch in read-only/adversarial mode.
+4. A fresh reviewer, never the author, reviews the patch read-only.
 5. Claude fixes or asks Codex to fix only confirmed issues.
 6. Claude gives the user a grounded final summary.
 

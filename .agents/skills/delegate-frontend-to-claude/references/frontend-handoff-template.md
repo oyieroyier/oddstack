@@ -20,8 +20,8 @@ temporary prompt does not replace it.
 
 ## Ownership boundary
 
-- You own: `apps/web/` implementation, frontend tests named below, and the durable backlog.
-- Codex owns: `apps/api/`, SQL, migrations, backend services, and shared backend contracts.
+- You own: [frontend paths], the frontend tests named below, and the durable backlog.
+- Codex owns: [backend paths], SQL, migrations, backend services, and shared backend contracts.
 - Adversarially review the Codex-authored backend/contract diff against the stated contract before implementing dependent frontend work.
 - Do not edit backend-owned files. Return findings with severity, file/symbol evidence, impact, and a concrete suggested fix for Codex to adjudicate.
 - If a backend finding invalidates the contract, stop the dependent frontend slice and report the blocker.
@@ -31,7 +31,7 @@ temporary prompt does not replace it.
 
 ## Required skill and repository guidance
 
-Invoke the project-local `ui-nitpicker` skill for this implementation. Read `AGENTS.md`, `apps/web/DESIGN_SYSTEM.md`, and only the extra UI guidance that `AGENTS.md` requires for the touched surface. Follow the TanStack shell, design-system primitive, navigation, file-budget, and visual-audit rules.
+Invoke the project-local `ui-nitpicker` skill for this implementation. Read `AGENTS.md`, the design doc it points to, and only the extra UI guidance it requires for the touched surface. Follow the repository's page-shell, design-system primitive, navigation, file-budget, and visual-audit rules.
 
 ## User outcome
 
@@ -63,7 +63,7 @@ frontend work. Otherwise set the backlog's next owner to Codex and leave an exac
 - Responsive behavior: [requirements]
 - Accessibility: [keyboard, labels, focus, announcements]
 - Copy constraints: [terms and prohibited wording]
-- Design habits to leave out: [default styling this surface must not use unless `apps/web/DESIGN_SYSTEM.md` specifies it — e.g. tinted page backgrounds, numbered section labels, pill-shaped buttons]
+- Design habits to leave out: [default styling this surface must not use unless the repository's design doc specifies it — e.g. tinted page backgrounds, numbered section labels, pill-shaped buttons]
 - Analytics/telemetry: [events, or explicitly none]
 - Tests: [required coverage]
 
@@ -83,11 +83,11 @@ Run the narrowest relevant checks, then:
 
 ```bash
 [targeted frontend test/typecheck command]
-pnpm --filter @hob/web ds:check
-pnpm audit:pages
+[design-system check, if AGENTS.md names one]
+[page-audit command, if AGENTS.md names one]
 ```
 
-If `audit:pages` reports stale approvals, demote only the affected routes with the command prescribed by `AGENTS.md`; never approve a page. If a command fails, capture the exact failure and distinguish a task regression from a pre-existing baseline.
+If a page audit reports stale approvals, demote only the affected routes with the command prescribed by `AGENTS.md`; never approve a page. If a command fails, capture the exact failure and distinguish a task regression from a pre-existing baseline.
 
 ## Required final response
 

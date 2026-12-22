@@ -18,7 +18,7 @@ A single file holding a page's layout, data fetching, five handlers, three inlin
 `useEffect` is for synchronizing with **external systems** (DOM APIs, subscriptions, analytics, non-React widgets). Nearly every other use is a bug factory. Block on:
 
 - **Derived state in effects**: `useEffect(() => setFullName(first + last))` → compute during render, or `useMemo` if expensive. No state, no effect.
-- **Data fetching in effects**: raw `fetch` + `useState` + `useEffect` + hand-rolled loading flags → TanStack Start route loaders for initial data and TanStack Query for client cache with revalidation; use the repository's typed mutation patterns for writes. Hand-rolled fetch effects lose you dedup, races, retries, cache, and cancellation in one move.
+- **Data fetching in effects**: raw `fetch` + `useState` + `useEffect` + hand-rolled loading flags → the framework's route loaders for initial data, where it has them, and the repository's data library (such as TanStack Query) for client cache with revalidation; use its typed mutation patterns for writes. Hand-rolled fetch effects lose you dedup, races, retries, cache, and cancellation in one move.
 - **Event logic in effects**: reacting to a state flag set by a handler (`useEffect(() => { if (submitted) ... })`) → put the logic in the handler.
 - **State-to-state chains**: effect sets state, which triggers another effect, which sets more state → model the state properly (usually a reducer or derived values); chains are unreadable and render-storm.
 - **Prop-mirroring**: `useState(props.value)` + effect to re-sync → use the prop directly, or fully control the component. Mirrored state is two sources of truth, one of them stale.
@@ -28,15 +28,15 @@ A single file holding a page's layout, data fetching, five handlers, three inlin
 Six `useState` calls that change together are one state object nobody modeled. Block on:
 
 - Booleans multiplying (`isLoading`, `isError`, `isSuccess`, `isIdle`) → one discriminated status union, or better, the state machine your data library already gives you.
-- Form fields as individual `useState` → the repository's TanStack Form patterns plus the shared validation schema. Validation stays typed and field updates stay scoped.
+- Form fields as individual `useState` → the repository's form library plus its shared validation schema. Validation stays typed and field updates stay scoped.
 - Server data in `useState` → it belongs in the query cache / loader, where staleness and revalidation are handled.
 - State that can be computed from other state or props → compute it. **The best state is state that doesn't exist.**
-- UI state that should survive refresh and be shareable (filters, tabs, pagination, open sheet + selected id) → **URL state**, via TanStack Router search parameters. If a colleague can't paste a link to reproduce the view, the state is in the wrong place.
+- UI state that should survive refresh and be shareable (filters, tabs, pagination, open sheet + selected id) → **URL state**, via the router's search parameters. If a colleague can't paste a link to reproduce the view, the state is in the wrong place.
 
 ### Other blockers
 
-- Prop drilling 4+ levels for cross-cutting data → composition first (pass components, not data), then context for genuinely global read-mostly values, then a store (Zustand/Jotai) for shared client state with frequent writes.
-- Client-fetching entire pages whose initial content is loader-derivable → TanStack Start route loaders and streaming SSR; ship interaction, not JSON-piping-into-DOM.
+- Prop drilling 4+ levels for cross-cutting data → composition first (pass components, not data), then context for genuinely global read-mostly values, then the repository's store for shared client state with frequent writes.
+- Client-fetching entire pages whose initial content the framework can load or render on the server → route loaders and SSR; ship interaction, not JSON-piping-into-DOM.
 - Unkeyed or index-keyed dynamic lists that reorder.
 - Accessibility violations in interactive primitives: divs-as-buttons, no focus management in overlays, icon buttons with no accessible name. Use Radix/shadcn primitives — a11y is why they exist.
 - Hardcoded values the design system tokenizes: hex colors, px spacing, font sizes inline where tokens exist. This doubles as a design-spec violation.
@@ -46,25 +46,28 @@ Six `useState` calls that change together are one state object nobody modeled. B
 Where does a piece of state live? First rung that fits, stop there:
 
 1. **Nowhere** — derivable from existing state/props? Derive it.
-2. **The URL** — filters, tabs, selection, pagination, modals-with-identity. (TanStack Router search parameters.)
+2. **The URL** — filters, tabs, selection, pagination, modals-with-identity. (The router's search parameters.)
 3. **Local `useState`/`useReducer`** — genuinely local, ephemeral UI state (open/closed, hover, draft input).
 4. **The form library** — anything a form touches.
-5. **The server cache** — anything fetched. TanStack Query and route loaders own it; components subscribe.
-6. **A small store (Zustand/Jotai)** — client state shared across distant components with frequent writes.
+5. **The server cache** — anything fetched. The data library and any route loaders own it; components subscribe.
+6. **A small store** — client state shared across distant components with frequent writes. If the repository has none, propose the dependency first.
 7. **Context** — read-mostly DI (theme, locale, current user), not a state manager; every consumer re-renders on change.
 
 `useEffect` appears nowhere on this ladder. That is the point.
 
 ## 2026 baseline the nitpicker expects
 
-- **React 19+ semantics** where they fit the existing TanStack Start architecture: `useOptimistic` for latency-hiding, `use()` for promises/context, and refs as props. Repository-native form and mutation patterns remain authoritative.
-- **React Compiler** (or equivalent) for memoization — hand-scattered `useMemo`/`useCallback`/`memo` everywhere is noise; hand-tuned memoization only where a profiler pointed.
-- **Server-first data**: TanStack Start route loaders for initial reads, typed mutations for writes, and TanStack Query v5 where client interactivity demands a cache.
-- **Styling**: design tokens as the single source (Tailwind v4 theme / CSS variables); modern CSS natively — container queries, `:has()`, subgrid, View Transitions for route/element morphs; no JS for what CSS does.
+Check the repository's `package.json` first. Where its stack or versions differ from a line below, hold the
+same goal with the libraries it has; a missing library is not a finding.
+
+- **React 19+ semantics** where the installed React version has them: `useOptimistic` for latency-hiding, `use()` for promises/context, and refs as props. Repository-native form and mutation patterns remain authoritative.
+- **Memoization**: where React Compiler is enabled, hand-scattered `useMemo`/`useCallback`/`memo` is noise. Where it is not, add them where a profiler pointed or a stable reference is needed, and leave existing ones in place.
+- **Server-first data**: route loaders or server rendering for initial reads where the framework has them, typed mutations for writes, and the data library's cache where client interactivity demands one.
+- **Styling**: design tokens as the single source (the Tailwind theme / CSS variables); modern CSS natively — container queries, `:has()`, subgrid, View Transitions for route/element morphs; no JS for what CSS does.
 - **Components**: shadcn/ui + Radix (or the project's equivalent) as the primitive layer; `cva`/variants over ad-hoc conditional class strings.
 - **Motion**: Motion (Framer) or View Transitions API; CSS transitions for micro-interactions; everything honors `prefers-reduced-motion`.
-- **Forms**: TanStack Form plus the repository's shared validation schema so client and server keep one validation source of truth.
-- **Tables/lists**: TanStack Table for real data grids; virtualization (TanStack Virtual) past ~100 rendered rows.
+- **Forms**: the repository's form library plus its shared validation schema so client and server keep one validation source of truth.
+- **Tables/lists**: a table library (such as TanStack Table) for real data grids; virtualization past ~100 rendered rows.
 - **TypeScript strict**, no `any` escapes in component contracts; discriminated unions for UI state.
 
 ## Performance nitpicks

@@ -29,7 +29,7 @@ General rules:
 4. Use `codex exec -s workspace-write` only when Codex should edit files inside the repository.
 5. Do not use `danger-full-access`, `--yolo`, or approval-disabling flags unless the user explicitly requested an isolated runner and the environment is actually isolated.
 6. After any Codex implementation, Claude must inspect `git status`, `git diff`, and relevant tests before presenting the result.
-7. Before accepting non-trivial changes, run an adversarial review using `codex-review` or the equivalent direct read-only Codex prompt.
+7. Before accepting non-trivial changes, have a fresh reviewer, never the author, review them read-only. Use `codex-review` when the user asks for Codex or a `required` peer-audit policy calls for it.
 8. When working from a `plans/agent-handoffs/` backlog, update its queues, evidence, status, next owner, and transition log before yielding. Never mark it complete while any model or operator queue remains open.
 9. After Claude authors non-trivial frontend code, give Codex a read-only logic-audit opportunity
    under the configured peer-audit policy. Claude owns fixes and design quality; the operator owns

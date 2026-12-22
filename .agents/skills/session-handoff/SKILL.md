@@ -42,7 +42,8 @@ session can resume from it.
 
 ## When not to hand off
 
-An expensive session that is still on one task is the prompt cache working
-correctly — staying is cheaper than rebuilding context. Hand off when the
-session is both expensive and drifted (the session governor in
+If the user's or repository's instructions set a turn or context limit, follow
+it: finish the current phase and hand off, even mid-task. Without a limit, a
+session still on one task is usually cheaper to continue than to rebuild; hand
+off when it is both expensive and drifted (the session governor in
 `collab-config` measures this), or when the user asks.

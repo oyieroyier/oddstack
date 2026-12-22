@@ -91,6 +91,6 @@ Codex, `claude.*` when Codex initiates and calls Claude. The initiating session 
 environment's current model and effort—no runner can change it. Record the initiator's actual
 model instead of assuming a preference applied.
 
-Deliberation is a capability-sensitive workload, so the example pins Claude peer calls at
-`xhigh` effort per Anthropic's effort guidance. This preference only affects the peer
+The example sets Claude peer calls to `high` effort. Raise it only where a measured gain justifies
+the cost. This preference only affects the peer
 runners; other skills keep the CLI environment's default effort.
