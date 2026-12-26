@@ -17,6 +17,10 @@ BLOCK | POLISH | SHIP
 
 [Is this the right presentation at all? If not, the redesign comes first and everything below is secondary.]
 
+## Thinking check
+
+[What is the user still working out in their head here: a sum, a comparison, which row to open first, whether a value looks wrong? For each: does the product already hold the data, and where should the answer show? "Nothing to work out" is a valid answer for a receipt or a login.]
+
 ## Findings
 
 ### D0/D1/D2/D3: [short title]
@@ -50,6 +54,7 @@ BLOCK | POLISH | SHIP
 
 - Visual rhythm breaks: inconsistent spacing scale, mixed radii, off-scale font sizes, misaligned optical edges.
 - Journey gaps: a predictable next action with no path (see `intuition-and-flow.md`).
+- The user does work the product already has the data for: adding up a total, spotting a value that contradicts its neighbour, finding which row needs them among rows that all read the same.
 - Three or more actions in one card, section, hero, dialog or empty state. Two at most: one primary and one secondary. The third moves to the screen that comes next ("Add to calendar" belongs on the ticket, not the invitation), or is dropped. Links inside sentences, contact details shown as facts, navigation and staff-tool keypads or menus don't count.
 - Verbose or redundant copy on a primary surface.
 - Native/default controls where the project's component kit has a superior primitive (native date input vs. shadcn date range picker; browser `confirm()` vs. alert dialog; `<select>` vs. combobox for long lists).
@@ -114,7 +119,7 @@ When given a screenshot rather than code:
 
 1. Identify the screen's job in one sentence. If you can't, that's the first finding.
 2. Name the viewer persona from the copy's addressee, the surrounding actions, and where the screen sits — never from a role label — and run the audience check. Anything a developer would recognise and the persona would not is a finding with a disposition.
-3. Run the paradigm check before pixel critique.
+3. Run the paradigm check, then the thinking check, before pixel critique.
 4. Estimate the spacing/type scale from the image and flag internal inconsistencies (you can measure ratios even without the CSS).
 5. Ask for the design spec/tokens if not provided and the project plausibly has one — do not review spec-blind when the spec exists.
 6. Deliver findings with regions ("top-right stat card", "second row of the table") so they're actionable without annotation tools.
